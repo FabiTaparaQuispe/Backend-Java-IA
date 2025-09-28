@@ -1,5 +1,45 @@
 spring:
   application:
-    name: publications
-  profiles:
-    active: ${SPRING_PROFILE:dev}
+    name: space-apps-03-spring-neo4j-ingestion
+  neo4j:
+    uri: ${NEO4J_URI:bolt://localhost:7687}
+    authentication:
+      username: ${NEO4J_USERNAME:neo4j}
+      password: ${NEO4J_PASSWORD:password}
+    pool:
+      max-connection-pool-size: 10
+      connection-acquisition-timeout: 60s
+      max-connection-lifetime: 1h
+  batch:
+    job:
+      enabled: true
+    jdbc:
+      initialize-schema: always
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  data:
+    neo4j:
+      repositories:
+        enabled: true
+
+ncbi:
+  api:
+    url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils
+    email: your-email@example.com
+    tool: space-apps-03-spring-neo4j-ingestion
+
+logging:
+  level:
+    root: ERROR
+    com.wall.flowers.ingestion: INFO
+    org.springframework.batch: INFO
+    org.springframework.data.neo4j.cypher.unrecognized: ERROR
+    org.springframework.data.neo4j: INFO
